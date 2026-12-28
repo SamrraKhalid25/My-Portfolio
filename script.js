@@ -9,10 +9,7 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(pointer: fine)');
 
-    const navbar = document.getElementById('navbar');
     const progressBar = document.getElementById('scrollProgress');
-    const navToggle = document.getElementById('navToggle');
-    const navLinks = document.getElementById('navLinks');
     const marqueeTrack = document.querySelector('[data-parallax-x]');
     const marqueeGroup = marqueeTrack?.querySelector('.marquee-group');
 
@@ -21,26 +18,6 @@
     let mouseEls = [];
     let marqueeWidth = 0;
     let ticking = false;
-
-    /* ---------- Mobile navigation ---------- */
-    function setMenu(open) {
-        navToggle.setAttribute('aria-expanded', String(open));
-        navLinks.classList.toggle('open', open);
-        navbar.classList.toggle('menu-open', open);
-        document.body.classList.toggle('nav-open', open);
-    }
-
-    navToggle.addEventListener('click', () => {
-        setMenu(navToggle.getAttribute('aria-expanded') !== 'true');
-    });
-
-    navLinks.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => setMenu(false));
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') setMenu(false);
-    });
 
     /* ---------- Measure element positions in the document ----------
        Uses the current --py offset so re-measuring on resize stays exact. */
@@ -64,8 +41,6 @@
         if (progressBar) {
             progressBar.style.width = `${maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0}%`;
         }
-        navbar.classList.toggle('scrolled', scrollY > 40);
-
         if (reducedMotion.matches) return;
 
         // Fixed layers drift slowly behind the page
@@ -158,21 +133,90 @@
         items.forEach((el) => observer.observe(el));
     }
 
-    /* ---------- Active navigation link ---------- */
-    function initActiveNav() {
-        const sections = document.querySelectorAll('[data-section]');
-        const links = navLinks.querySelectorAll('.nav-link');
-        if (!('IntersectionObserver' in window)) return;
+    /* ---------- Custom cursor ---------- */
+    function initCursor() {
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        const ripple = document.getElementById('cursorRipple');
+        if (!dot || !ring || !finePointer.matches || reducedMotion.matches) return;
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                const id = `#${entry.target.id}`;
-                links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === id));
-            });
-        }, { rootMargin: '-42% 0px -52% 0px' });
+        const root = document.documentElement;
+        const interactive = 'a, button, .skill-card, .project-card, .contact-item, .sticker';
+        root.classList.add('custom-cursor');
 
-        sections.forEach((section) => observer.observe(section));
+        let tx = 0;
+        let ty = 0;
+        let dx = 0;
+        let dy = 0;
+        let rx = 0;
+        let ry = 0;
+        let ready = false;
+        let running = false;
+
+        function frame() {
+            dx += (tx - dx) * 0.38;
+            dy += (ty - dy) * 0.38;
+            rx += (tx - rx) * 0.16;
+            ry += (ty - ry) * 0.16;
+
+            dot.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+
+            if (Math.abs(tx - dx) > 0.1 || Math.abs(ty - dy) > 0.1 ||
+                Math.abs(tx - rx) > 0.1 || Math.abs(ty - ry) > 0.1) {
+                requestAnimationFrame(frame);
+            } else {
+                running = false;
+            }
+        }
+
+        function animate() {
+            if (!running) {
+                running = true;
+                requestAnimationFrame(frame);
+            }
+        }
+
+        function hide() {
+            root.classList.remove('cursor-visible');
+        }
+
+        window.addEventListener('pointermove', (e) => {
+            tx = e.clientX;
+            ty = e.clientY;
+            if (!ready) {
+                ready = true;
+                dx = rx = tx;
+                dy = ry = ty;
+                dot.style.transform = ring.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+                root.classList.add('cursor-visible');
+            }
+            animate();
+        }, { passive: true });
+
+        document.addEventListener('pointerover', (e) => {
+            if (e.target instanceof Element && e.target.closest(interactive)) ring.classList.add('hover');
+        });
+
+        document.addEventListener('pointerout', (e) => {
+            const next = e.relatedTarget;
+            if (!(next instanceof Element) || !next.closest(interactive)) ring.classList.remove('hover');
+        });
+
+        document.addEventListener('pointerdown', (e) => {
+            ring.classList.add('down');
+            if (ripple) {
+                ripple.style.left = `${e.clientX}px`;
+                ripple.style.top = `${e.clientY}px`;
+                ripple.classList.remove('pulse');
+                void ripple.offsetWidth;
+                ripple.classList.add('pulse');
+            }
+        });
+
+        document.addEventListener('pointerup', () => ring.classList.remove('down'));
+        document.addEventListener('pointerleave', hide);
+        window.addEventListener('blur', hide);
     }
 
     /* ---------- Init ---------- */
@@ -184,7 +228,7 @@
 
     cacheElements();
     initReveals();
-    initActiveNav();
+    initCursor();
     measure();
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -192,10 +236,7 @@
     let resizeTimer;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-            if (window.innerWidth > 768) setMenu(false);
-            measure();
-        }, 150);
+        resizeTimer = setTimeout(measure, 150);
     });
 
     window.addEventListener('load', measure);
@@ -203,11 +244,14 @@
 
     reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches) {
+            document.documentElement.classList.remove('custom-cursor', 'cursor-visible');
             document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
             mouseEls.forEach((el) => {
                 el.style.removeProperty('--mx');
                 el.style.removeProperty('--my');
             });
+        } else {
+            initCursor();
         }
         measure();
     });
