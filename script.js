@@ -10,6 +10,8 @@
     const finePointer = window.matchMedia('(pointer: fine)');
 
     const progressBar = document.getElementById('scrollProgress');
+    const talkFab = document.getElementById('talkFab');
+    const footerEl = document.querySelector('footer');
     const marqueeTrack = document.querySelector('[data-parallax-x]');
     const marqueeGroup = marqueeTrack?.querySelector('.marquee-group');
 
@@ -40,6 +42,9 @@
 
         if (progressBar) {
             progressBar.style.width = `${maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0}%`;
+        }
+        if (talkFab && footerEl) {
+            talkFab.classList.toggle('is-hidden', footerEl.getBoundingClientRect().top < vh - 10);
         }
         if (reducedMotion.matches) return;
 

@@ -1632,6 +1632,62 @@ footer {
 }
 
 /* =========================================================
+   FLOATING "LET'S TALK" CTA
+   ========================================================= */
+
+.talk-fab {
+    position: fixed;
+    right: max(24px, calc((100vw - var(--container)) / 2));
+    bottom: 28px;
+    z-index: 1200;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: 100px;
+    background: linear-gradient(115deg, #4d6cff, #8b5cf6 55%, #ff8a72);
+    box-shadow: 0 14px 36px rgba(108, 92, 246, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), opacity 0.3s var(--ease);
+}
+
+.talk-fab span {
+    font-size: 16px;
+    color: #ffe3d8;
+    transition: transform 0.3s var(--ease);
+}
+
+.talk-fab:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 20px 44px rgba(139, 92, 246, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.talk-fab:hover span {
+    transform: translate(2px, -2px);
+}
+
+.talk-fab.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(16px);
+}
+
+@media (max-width: 768px) {
+    .talk-fab {
+        right: 18px;
+        bottom: 18px;
+        padding: 11px 18px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================================
    CUSTOM CURSOR (fine pointers only)
    ========================================================= */
 
