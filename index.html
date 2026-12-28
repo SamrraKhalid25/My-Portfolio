@@ -1,233 +1,520 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samra Khalid | Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#060917">
+    <meta name="description" content="Portfolio of Samra Khalid — Computer Science student and aspiring Web Developer building responsive websites and modern web applications.">
+    <title>Samra Khalid | Web Developer Portfolio</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav>
-    <div class="logo">Samra.</div>
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-</nav>
-
-<!-- HERO -->
-<section id="home" class="hero">
-
-    <div class="hero-content">
-
-        <span class="greeting">Hey There 👋</span>
-
-        <h1>I'm Samra Khalid</h1>
-
-        <h2>Aspiring Web Developer</h2>
-
-        <p>
-            Computer Science student passionate about building
-            responsive websites and modern web applications.
-            I enjoy learning new technologies and creating
-            impactful digital experiences.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#projects" class="btn-primary">View Projects</a>
-            <a href="#contact" class="btn-secondary">Contact Me</a>
-        </div>
-
+    <!-- FIXED PARALLAX BACKDROP -->
+    <div class="backdrop" aria-hidden="true">
+        <div class="backdrop-glow glow-a" data-bg-parallax="0.06"></div>
+        <div class="backdrop-glow glow-b" data-bg-parallax="-0.04"></div>
+        <div class="backdrop-glow glow-c" data-bg-parallax="0.03"></div>
+        <div class="backdrop-stars" data-bg-parallax="0.018"></div>
+        <div class="backdrop-noise"></div>
     </div>
 
-    <div class="hero-image">
-        <img src="image.png" alt="Samra Avatar">
-    </div>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="logo">Samra<span>.</span></a>
 
-</section>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
 
-<!-- ABOUT -->
-<section id="about">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
 
-    <h2 class="section-title">About Me</h2>
+        <a href="#contact" class="nav-cta">Let's Talk <span aria-hidden="true">↗</span></a>
+    </nav>
 
-    <div class="about-container">
+    <main>
 
-        <p>
-            I am a Computer Science student interested in Web Development
-            and Software Engineering. I enjoy creating responsive websites,
-            building projects, and continuously improving my development skills.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-
-    <h2 class="section-title">Skills</h2>
-
-   <div class="skills-grid">
-
-    <!-- Frontend -->
-    <div class="card">
-        <i class="devicon-html5-plain colored"></i>
-        <h3>HTML</h3>
-    </div>
-
-    <div class="card">
-        <i class="devicon-css3-plain colored"></i>
-        <h3>CSS</h3>
-    </div>
-
-    <div class="card">
-        <i class="devicon-javascript-plain colored"></i>
-        <h3>JavaScript</h3>
-    </div>
-
-    <!-- Backend -->
-    <div class="card">
-        <i class="devicon-php-plain colored"></i>
-        <h3>PHP</h3>
-    </div>
-
-    <div class="card">
-        <i class="devicon-mysql-plain colored"></i>
-        <h3>MySQL</h3>
-    </div>
-
-    <div class="card">
-        <i class="devicon-firebase-plain colored"></i>
-        <h3>Firebase</h3>
-    </div>
-
-    <!-- Mobile -->
-    <div class="card">
-        <i class="devicon-flutter-plain colored"></i>
-        <h3>Flutter</h3>
-    </div>
-
-    <!-- Tools -->
-    <div class="card">
-        <i class="devicon-git-plain colored"></i>
-        <h3>Git</h3>
-    </div>
-
-    <div class="card">
-        <i class="devicon-github-original colored"></i>
-        <h3>GitHub</h3>
-    </div>
-
-    <div class="card">
-        <i class="devicon-vscode-plain colored"></i>
-        <h3>VS Code</h3>
-    </div>
-
-</div>
-
-    </div>
-
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-
-    <h2 class="section-title">Projects</h2>
-
-    <div class="project-grid">
-
-        <div class="project-card">
-
-            <h3>BooksVilla</h3>
-
-            <p>
-                A responsive book discovery website where users can
-                browse books and explore categories.
-            </p>
-
-            <div class="tech">
-                HTML • CSS • JavaScript
+        <!-- ==================== HERO ==================== -->
+        <section id="home" class="hero" data-section>
+            <!-- Parallax depth layers -->
+            <div class="hero-layer hero-aurora" data-parallax="0.35" aria-hidden="true"></div>
+            <div class="hero-layer hero-watermark" data-parallax="0.55" aria-hidden="true">SAMRA</div>
+            <div class="hero-layer hero-floor" data-parallax="0.22" aria-hidden="true">
+                <div class="hero-floor-grid"></div>
+            </div>
+            <div class="hero-layer hero-orbit" data-parallax="0.42" aria-hidden="true">
+                <span class="orbit-ring ring-1"></span>
+                <span class="orbit-ring ring-2"></span>
+                <span class="orbit-dot dot-1"></span>
+                <span class="orbit-dot dot-2"></span>
+                <span class="orbit-dot dot-3"></span>
             </div>
 
-            <div class="project-buttons">
-                <a href="https://samrrakhalid25.github.io/BooksVilla/" target="_blank">Live Demo</a>
-                <a href="https://github.com/samrrakhalid25/BooksVilla" target="_blank">GitHub</a>
+            <div class="container hero-inner">
+                <!-- Foreground text (staggered entrance: greeting first, then the rest) -->
+                <div class="hero-copy" data-parallax="-0.08">
+                    <p class="eyebrow hero-enter" style="--enter: 0.15s"><span class="status-dot"></span> Hey There <span class="wave">👋</span> &nbsp;·&nbsp; Aspiring Web Developer</p>
+                    <h1 class="hero-enter" style="--enter: 0.45s">I'm <span class="gradient-text">Samra Khalid</span></h1>
+                    <p class="hero-role hero-enter" style="--enter: 0.75s">Computer Science student &amp; <span class="underline-glow">creative builder</span></p>
+                    <p class="hero-desc hero-enter" style="--enter: 1.05s">
+                        Passionate about building responsive websites and modern web applications.
+                        I enjoy learning new technologies and creating impactful digital experiences.
+                    </p>
+
+                    <div class="hero-actions hero-enter" style="--enter: 1.3s">
+                        <a href="#projects" class="btn btn-primary">View Projects <span aria-hidden="true">↗</span></a>
+                        <a href="#contact" class="btn btn-ghost">Contact Me <span aria-hidden="true">→</span></a>
+                    </div>
+
+                    <div class="hero-tags hero-enter" style="--enter: 1.55s" aria-label="Focus areas">
+                        <span>Responsive Design</span>
+                        <span>Web Applications</span>
+                        <span>Always Learning</span>
+                    </div>
+                </div>
+
+                <!-- Portrait surrounded by a circular sticker collage -->
+                <div class="hero-visual hero-enter-fade" style="--enter: 0.55s" data-parallax="-0.2">
+                    <div class="portrait-stage" data-mouse="16">
+                        <div class="portrait-halo hero-enter-fade" style="--enter: 0.3s" data-mouse="-22" data-parallax="0.12" aria-hidden="true"></div>
+                        <div class="portrait-surround" data-mouse="-8" aria-hidden="true">
+                            <div class="surround-disc"></div>
+                            <div class="surround-ring ring-outer"></div>
+                            <div class="surround-ring ring-inner"></div>
+                            <span class="surround-spark sp1">✦</span>
+                            <span class="surround-spark sp2">✧</span>
+                            <span class="surround-spark sp3">✦</span>
+                            <span class="surround-spark sp4">✧</span>
+                            <span class="surround-spark sp5">✦</span>
+                        </div>
+                        <img src="image.png" alt="Portrait of Samra Khalid" class="portrait-img hero-enter-fade" style="--enter: 0.8s" data-mouse="26">
+
+                        <!-- Stickers arranged around the portrait -->
+                        <div class="sticker sticker-burst sticker-ring-hi hero-enter-fade" style="--enter: 1.3s; --rot: -14deg" data-parallax="0.26" data-mouse="-24" aria-hidden="true">
+                            <svg viewBox="0 0 120 120">
+                                <path d="M60 6 L68 22 L86 14 L84 32 L102 34 L92 48 L110 60 L92 72 L102 86 L84 88 L86 106 L68 98 L60 114 L52 98 L34 106 L36 88 L18 86 L28 72 L10 60 L28 48 L18 34 L36 32 L34 14 L52 22 Z" fill="#ff8a72" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+                                <text x="60" y="66" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700" fill="#141414">HI!</text>
+                            </svg>
+                        </div>
+
+                        <div class="sticker sticker-pill sticker-ring-dev hero-enter-fade" style="--enter: 1.5s; --rot: 8deg" data-parallax="0.22" data-mouse="28">
+                            <span aria-hidden="true">✦</span> Web Developer
+                        </div>
+
+                        <div class="sticker sticker-seal sticker-ring-seal hero-enter-fade" style="--enter: 1.7s; --rot: -10deg" data-parallax="-0.18" data-mouse="-30" aria-hidden="true">
+                            <svg viewBox="0 0 130 130">
+                                <defs>
+                                    <path id="sealPath" d="M 65,65 m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0"/>
+                                </defs>
+                                <circle cx="65" cy="65" r="60" fill="#f3e6cc" stroke="#fff" stroke-width="6"/>
+                                <circle cx="65" cy="65" r="50" fill="none" stroke="#141414" stroke-width="1.4" stroke-dasharray="3 3"/>
+                                <text font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#141414" letter-spacing="1.9">
+                                    <textPath href="#sealPath">CS STUDENT • WEB DEVELOPER • </textPath>
+                                </text>
+                                <text x="65" y="74" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700" fill="#4d6cff">&lt;/&gt;</text>
+                            </svg>
+                        </div>
+
+                        <div class="sticker sticker-pill sticker-ring-code hero-enter-fade" style="--enter: 1.9s; --rot: -7deg" data-parallax="0.3" data-mouse="32">
+                            <span aria-hidden="true">♥</span> Made with code
+                        </div>
+
+                        <div class="sticker sticker-tape sticker-ring-tape hero-enter-fade" style="--enter: 2.05s; --rot: -5deg" data-parallax="-0.14" data-mouse="-18" aria-hidden="true">
+                            learn · build · repeat
+                        </div>
+
+                        <div class="sticker sticker-pill sticker-ring-cs hero-enter-fade" style="--enter: 2.2s; --rot: 10deg" data-parallax="0.18" data-mouse="-26">
+                            <span aria-hidden="true">⚡</span> CS Student
+                        </div>
+                    </div>
+                </div>
             </div>
 
+            <a href="#about" class="scroll-cue hero-enter-fade" style="--enter: 2.15s" aria-label="Scroll to About section">
+                <span>Scroll to explore</span>
+                <span class="scroll-mouse" aria-hidden="true"><span></span></span>
+            </a>
+        </section>
+
+        <!-- ==================== PARALLAX MARQUEE BAND ==================== -->
+        <div class="marquee-band" aria-hidden="true">
+            <div class="marquee-track" data-parallax-x="0.18">
+                <div class="marquee-group">
+                    <span>HTML5</span><i>✦</i><span>CSS3</span><i>✦</i><span>JavaScript</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Python</span><i>✦</i><span>Java</span><i>✦</i><span>C#</span><i>✦</i><span>ASP.NET</span><i>✦</i><span>Next.js</span><i>✦</i><span>Vite</span><i>✦</i><span>PHP</span><i>✦</i><span>MySQL</span><i>✦</i><span>Firebase</span><i>✦</i><span>Flutter</span><i>✦</i>
+                </div>
+                <div class="marquee-group">
+                    <span>HTML5</span><i>✦</i><span>CSS3</span><i>✦</i><span>JavaScript</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Python</span><i>✦</i><span>Java</span><i>✦</i><span>C#</span><i>✦</i><span>ASP.NET</span><i>✦</i><span>Next.js</span><i>✦</i><span>Vite</span><i>✦</i><span>PHP</span><i>✦</i><span>MySQL</span><i>✦</i><span>Firebase</span><i>✦</i><span>Flutter</span><i>✦</i>
+                </div>
+            </div>
         </div>
 
-        <div class="project-card">
+        <!-- ==================== ABOUT ==================== -->
+        <section id="about" class="about section" data-section>
+            <div class="section-bg-num" data-parallax="0.25" aria-hidden="true">01</div>
+            <div class="section-orb orb-left" data-parallax="-0.18" aria-hidden="true"></div>
 
-            <h3>Sign Language Detection System</h3>
-
-            <span class="badge">
-                🚧 Currently Working On
-            </span>
-
-            <p>
-                Real-time sign language recognition system using
-                Flutter, Firebase and MediaPipe.
-            </p>
-
-            <div class="tech">
-                Flutter • Firebase • MediaPipe
+            <div class="sticker sticker-tape sticker-about-tape" style="--rot: -4deg" data-parallax="0.26" data-mouse="-16" aria-hidden="true">
+                learn · build · repeat
             </div>
 
-        </div>
+            <div class="container about-grid">
+                <div class="about-copy" data-reveal>
+                    <p class="eyebrow">01 / About Me</p>
+                    <h2 class="section-title">Code with <span class="gradient-text">curiosity</span>,<br>design with purpose.</h2>
+                    <p class="about-lead">
+                        I am a Computer Science student interested in Web Development and Software Engineering.
+                        I enjoy creating responsive websites, building projects, and continuously improving my development skills.
+                    </p>
 
-                <div class="project-card">
+                    <div class="about-stats">
+                        <div class="stat">
+                            <strong>16</strong>
+                            <span>Technologies</span>
+                        </div>
+                        <div class="stat">
+                            <strong>03</strong>
+                            <span>Featured Projects</span>
+                        </div>
+                        <div class="stat">
+                            <strong>∞</strong>
+                            <span>Curiosity to Learn</span>
+                        </div>
+                    </div>
+                </div>
 
-            <h3>Order Management System</h3>
+                <div class="about-visual" data-parallax="0.12">
+                    <div class="code-window" data-mouse="10">
+                        <div class="code-bar">
+                            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <span class="code-file">about-samra.js</span>
+                        </div>
+                        <pre class="code-body"><code><span class="c-keyword">const</span> <span class="c-var">samra</span> = {
+  <span class="c-prop">role</span>: <span class="c-str">"Aspiring Web Developer"</span>,
+  <span class="c-prop">field</span>: <span class="c-str">"Computer Science"</span>,
+  <span class="c-prop">passions</span>: [
+    <span class="c-str">"Responsive Websites"</span>,
+    <span class="c-str">"Modern Web Apps"</span>,
+    <span class="c-str">"Creative UI"</span>
+  ],
+  <span class="c-prop">mindset</span>: <span class="c-str">"Learn · Build · Repeat"</span>
+};</code></pre>
+                        <div class="code-footer">
+                            <span class="status-dot"></span> Currently learning &amp; building
+                        </div>
+                    </div>
 
-            
+                    <div class="about-chip about-chip-a" data-mouse="-26" data-parallax="0.22">
+                        <i class="devicon-html5-plain colored" aria-hidden="true"></i> HTML / CSS
+                    </div>
+                    <div class="about-chip about-chip-b" data-mouse="30" data-parallax="-0.14">
+                        <i class="devicon-flutter-plain colored" aria-hidden="true"></i> Flutter
+                    </div>
+                </div>
+            </div>
+        </section>
 
-            <p>
-               Developed a responsive Order Management System that enables users to manage customer orders, monitor order status, update records, and maintain organized order data. The application focuses on improving business operations through an intuitive interface and efficient data management
-            </p>
+        <!-- ==================== SKILLS ==================== -->
+        <section id="skills" class="skills section" data-section>
+            <div class="section-bg-num" data-parallax="0.28" aria-hidden="true">02</div>
+            <div class="section-orb orb-right" data-parallax="-0.16" aria-hidden="true"></div>
 
-            <div class="tech">
-                HTML • CSS • JavaScript • PHP 
+            <div class="sticker sticker-pill sticker-skills-pill" style="--rot: 8deg" data-parallax="0.28" data-mouse="14" aria-hidden="true">
+                <span aria-hidden="true">⚡</span> Always learning
+            </div>
+            <div class="sticker sticker-round sticker-skills-round" style="--rot: -10deg" data-parallax="-0.22" data-mouse="-14" aria-hidden="true">
+                <strong>16</strong><small>TECHS</small>
             </div>
 
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">02 / Toolkit</p>
+                    <h2 class="section-title">Skills &amp; <span class="gradient-text">Technologies</span></h2>
+                    <p class="section-sub">The languages, frameworks, and tools I use to bring ideas to life.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="skill-card" data-reveal data-parallax="0.06" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Frontend</span>
+                            <i class="devicon-html5-plain colored" aria-hidden="true"></i>
+                            <h3>HTML</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="-0.04" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Frontend</span>
+                            <i class="devicon-css3-plain colored" aria-hidden="true"></i>
+                            <h3>CSS</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="0.09" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Frontend</span>
+                            <i class="devicon-javascript-plain colored" aria-hidden="true"></i>
+                            <h3>JavaScript</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="-0.07" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Backend</span>
+                            <i class="devicon-php-plain colored" aria-hidden="true"></i>
+                            <h3>PHP</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="0.04" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Database</span>
+                            <i class="devicon-mysql-plain colored" aria-hidden="true"></i>
+                            <h3>MySQL</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="-0.09" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Backend</span>
+                            <i class="devicon-firebase-plain colored" aria-hidden="true"></i>
+                            <h3>Firebase</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="0.08" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Mobile</span>
+                            <i class="devicon-flutter-plain colored" aria-hidden="true"></i>
+                            <h3>Flutter</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="-0.05" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Tools</span>
+                            <i class="devicon-git-plain colored" aria-hidden="true"></i>
+                            <h3>Git</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="0.05" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Tools</span>
+                            <i class="devicon-github-original colored" aria-hidden="true"></i>
+                            <h3>GitHub</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="-0.08" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Tools</span>
+                            <i class="devicon-vscode-plain colored" aria-hidden="true"></i>
+                            <h3>VS Code</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="0.07" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Language</span>
+                            <i class="devicon-python-plain colored" aria-hidden="true"></i>
+                            <h3>Python</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="-0.06" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Language</span>
+                            <i class="devicon-java-plain colored" aria-hidden="true"></i>
+                            <h3>Java</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="0.05" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Language</span>
+                            <i class="devicon-csharp-plain colored" aria-hidden="true"></i>
+                            <h3>C#</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="-0.09" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Backend</span>
+                            <i class="devicon-dot-net-plain colored" aria-hidden="true"></i>
+                            <h3>ASP.NET</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="0.08" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Framework</span>
+                            <i class="devicon-nextjs-plain colored" aria-hidden="true"></i>
+                            <h3>Next.js</h3>
+                        </div>
+                    </article>
+                    <article class="skill-card" data-reveal data-parallax="-0.05" data-mouse="6">
+                        <div class="skill-inner">
+                            <span class="skill-category">Tooling</span>
+                            <div class="skill-icons" aria-hidden="true">
+                                <i class="devicon-vite-plain colored"></i>
+                                <i class="devicon-typescript-plain colored"></i>
+                            </div>
+                            <h3>Vite + TypeScript</h3>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROJECTS ==================== -->
+        <section id="projects" class="projects section" data-section>
+            <div class="section-bg-num" data-parallax="0.3" aria-hidden="true">03</div>
+            <div class="section-orb orb-left orb-purple" data-parallax="-0.2" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">03 / Selected Work</p>
+                    <h2 class="section-title">Things I've <span class="gradient-text">built</span></h2>
+                    <p class="section-sub">A few projects that reflect my journey into full-stack and mobile development.</p>
+                </div>
+
+                <div class="project-list">
+                    <!-- Project 1 -->
+                    <article class="project-card" data-reveal data-parallax="0.07">
+                        <div class="project-visual visual-books" aria-hidden="true">
+                            <span class="visual-index">01</span>
+                            <div class="visual-art">
+                                <span class="book b1"></span><span class="book b2"></span><span class="book b3"></span>
+                            </div>
+                            <div class="sticker sticker-pill sticker-on-visual" style="--rot: -8deg" data-parallax="0.18" data-mouse="-12" aria-hidden="true">
+                                ♥ Built with care
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-top">
+                                <span class="project-kicker">Web Application</span>
+                                <span class="project-arrow" aria-hidden="true">↗</span>
+                            </div>
+                            <h3>BooksVilla</h3>
+                            <p>A responsive book discovery website where users can browse books and explore categories.</p>
+                            <div class="tech-tags">
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                            </div>
+                            <div class="project-buttons">
+                                <a href="https://samrrakhalid25.github.io/BooksVilla/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo <span aria-hidden="true">↗</span></a>
+                                <a href="https://github.com/samrrakhalid25/BooksVilla" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card" data-reveal data-parallax="-0.06">
+                        <div class="project-visual visual-sign" aria-hidden="true">
+                            <span class="visual-index">02</span>
+                            <div class="visual-art">
+                                <span class="hand-ring r1"></span><span class="hand-ring r2"></span><span class="hand-core">✋</span>
+                            </div>
+                            <div class="sticker sticker-pill sticker-on-visual sticker-wip" style="--rot: 7deg" data-parallax="-0.2" data-mouse="12" aria-hidden="true">
+                                ✦ In progress
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-top">
+                                <span class="project-kicker">Mobile &amp; AI</span>
+                                <span class="badge"><span class="status-dot"></span> Currently Working On</span>
+                            </div>
+                            <h3>Sign Language Detection System</h3>
+                            <p>Real-time sign language recognition system using Flutter, Firebase and MediaPipe.</p>
+                            <div class="tech-tags">
+                                <span>Flutter</span><span>Firebase</span><span>MediaPipe</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card" data-reveal data-parallax="0.05">
+                        <div class="project-visual visual-order" aria-hidden="true">
+                            <span class="visual-index">03</span>
+                            <div class="visual-art">
+                                <span class="order-line l1"></span><span class="order-line l2"></span><span class="order-line l3"></span>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-top">
+                                <span class="project-kicker">Management System</span>
+                                <span class="project-arrow" aria-hidden="true">↗</span>
+                            </div>
+                            <h3>Order Management System</h3>
+                            <p>Developed a responsive Order Management System that enables users to manage customer orders, monitor order status, update records, and maintain organized order data. The application focuses on improving business operations through an intuitive interface and efficient data management.</p>
+                            <div class="tech-tags">
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT ==================== -->
+        <section id="contact" class="contact section" data-section>
+            <div class="section-bg-num" data-parallax="0.24" aria-hidden="true">04</div>
+            <div class="contact-glow contact-glow-a" data-parallax="-0.2" aria-hidden="true"></div>
+            <div class="contact-glow contact-glow-b" data-parallax="0.14" aria-hidden="true"></div>
+
+            <div class="sticker sticker-pill sticker-contact-pill" style="--rot: -7deg" data-parallax="0.24" data-mouse="16" aria-hidden="true">
+                ✦ Say hello
+            </div>
+            <div class="sticker sticker-round sticker-contact-round" style="--rot: 9deg" data-parallax="-0.18" data-mouse="-16" aria-hidden="true">
+                <strong>↗</strong><small>LET'S TALK</small>
+            </div>
+
+            <div class="container contact-inner" data-reveal>
+                <p class="eyebrow">04 / Contact</p>
+                <h2 class="contact-title">Let's build something <span class="gradient-text">amazing</span> together.</h2>
+                <p class="contact-sub">Have a project in mind, a question, or just want to say hi? I'd love to connect.</p>
+
+                <div class="contact-cards">
+                    <a href="mailto:samrrakhalid2005@gmail.com" class="contact-item" data-mouse="8">
+                        <span class="contact-icon" aria-hidden="true">✉</span>
+                        <span class="contact-text">
+                            <small>Email</small>
+                            <strong>samrrakhalid2005@gmail.com</strong>
+                        </span>
+                        <span class="contact-go" aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://github.com/samrrakhalid25" target="_blank" rel="noopener noreferrer" class="contact-item" data-mouse="-8">
+                        <span class="contact-icon" aria-hidden="true"><i class="devicon-github-original" aria-hidden="true"></i></span>
+                        <span class="contact-text">
+                            <small>GitHub</small>
+                            <strong>github.com/samrrakhalid25</strong>
+                        </span>
+                        <span class="contact-go" aria-hidden="true">↗</span>
+                    </a>
+                    <a href="tel:+923162583914" class="contact-item" data-mouse="8">
+                        <span class="contact-icon" aria-hidden="true">☎</span>
+                        <span class="contact-text">
+                            <small>Phone</small>
+                            <strong>+92 316 2583914</strong>
+                        </span>
+                        <span class="contact-go" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-inner">
+            <a href="#home" class="logo">Samra<span>.</span></a>
+            <p>© 2026 Samra Khalid. All Rights Reserved.</p>
+            <a href="#home" class="to-top" aria-label="Back to top">↑</a>
         </div>
+    </footer>
 
-    </div>
-
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-
-    <h2 class="section-title">Contact Me</h2>
-
-    <div class="contact-card">
-
-        <p>📧 samrrakhalid2005@gmail.com</p>
-
-        <p>💻 github.com/samrrakhalid25</p>
-
-        <p>📱 +92 316 2583914</p>
-    </div>
-
-</section>
-
-<!-- FOOTER -->
-<footer>
-    <p>© 2026 Samra Khalid. All Rights Reserved.</p>
-</footer>
-
+    <script src="script.js"></script>
 </body>
 </html>
